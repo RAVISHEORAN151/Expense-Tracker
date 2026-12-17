@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Expense Tracker profile and preferences.">
+  <title>Settings | Expense Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    const savedTheme = localStorage.getItem("expense-tracker-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+  </script>
+</head>
+
+<body>
+  <main class="app">
+
+    <header class="app-banner">
+      <div class="banner-icon" aria-hidden="true">
+        <i class="fa-solid fa-piggy-bank"></i>
+      </div>
+
+      <div class="banner-text">
+        <h1 class="banner-title">Expense Tracker</h1>
+        <p class="banner-subtitle">TRACK • SAVE • PROSPER</p>
+      </div>
+
+      <div class="banner-actions">
+        <a href="dashboard.html" class="ghost-btn">
+          <i class="fa-solid fa-chart-pie"></i>
+          Dashboard
+        </a>
+
+        <a href="login.html" class="ghost-btn banner-logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          Logout
+        </a>
+      </div>
+    </header>
+
+    <div class="settings-layout">
+
+      <aside class="settings-nav" aria-label="Settings sections">
+        <h2>Settings</h2>
+        <a href="#profile" class="active"><i class="fa-solid fa-user"></i> Profile</a>
+        <a href="#preferences"><i class="fa-solid fa-sliders"></i> Preferences</a>
+        <a href="#security"><i class="fa-solid fa-lock"></i> Security</a>
+        <a href="#danger-zone"><i class="fa-solid fa-triangle-exclamation"></i> Danger zone</a>
+      </aside>
+
+      <div class="settings-main">
+
+        <div class="page-heading">
+          <h1>Account settings</h1>
+          <p>Manage your profile, preferences, and account security.</p>
+        </div>
+
+        <!-- PROFILE -->
+        <section class="settings-card" id="profile">
+
+          <div class="settings-card__head">
+            <div>
+              <h2>Profile</h2>
+              <p>Update your personal information and budget details.</p>
+            </div>
+
+            <div class="hero-icon">
+              <i class="fa-solid fa-user"></i>
+            </div>
+          </div>
+
+          <form class="settings-form" id="profile-form" enctype="multipart/form-data">
+
+            <div class="profile-grid">
+
+              <div>
+                <div class="avatar-large" id="avatar-preview" aria-hidden="true">HS</div>
+                <p class="avatar-note">JPG or PNG, max 2 MB</p>
+              </div>
+
+              <div class="settings-form">
+
+                <label for="avatar">
+                  Profile photo
+                  <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg">
+                </label>
+
+                <div class="form-row">
+
+                  <label for="full_name">
+                    Full name
+                    <input type="text" id="full_name" name="full_name" value="you name" autocomplete="name" required>
+                  </label>
+
+                  <label for="email">
+                    Email address
+                    <input type="email" id="email" name="email" value="your_email@example.com" autocomplete="email" required>
+                  </label>
+
+                </div>
+
+                <div class="form-row">
+
+                  <label for="currency">
+                    Currency
+                    <select id="currency" name="currency">
+                      <option value="INR" data-symbol="₹" selected>Indian Rupee (₹)</option>
+                      <option value="USD" data-symbol="$">US Dollar ($)</option>
+                      <option value="EUR" data-symbol="€">Euro (€)</option>
+                      <option value="GBP" data-symbol="£">British Pound (£)</option>
+                    </select>
+                  </label>
+
+                  <label for="monthly_budget">
+                    Monthly budget
+                    <div class="amount-wrap">
+                      <span id="budget-symbol">₹</span>
+                      <input type="number" id="monthly_budget" name="monthly_budget" value="15000" min="0" step="100">
+                    </div>
+                  </label>
+
+                </div>
+
+                <p id="profile-message" role="status"></p>
+
+                <div class="form-actions">
+                  <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save changes
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- PREFERENCES -->
+        <section class="settings-card" id="preferences">
+
+          <div class="settings-card__head">
+            <div>
+              <h2>Preferences</h2>
+              <p>Choose how the app looks and how you receive updates.</p>
+            </div>
+
+            <div class="hero-icon">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+          </div>
+
+          <form class="settings-form" id="preferences-form">
+
+            <div class="form-row">
+
+              <label for="language">
+                Language
+                <select id="language" name="language">
+                  <option value="en" selected>English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="pa">Punjabi</option>
+                </select>
+              </label>
+
+              <label for="date_format">
+                Date format
+                <select id="date_format" name="date_format">
+                  <option value="dd-mm-yyyy" selected>DD-MM-YYYY</option>
+                  <option value="mm-dd-yyyy">MM-DD-YYYY</option>
+                  <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                </select>
+              </label>
+
+            </div>
+
+            <label for="theme">
+              Appearance
+              <select id="theme" name="theme">
+                <option value="system">Use device setting</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+
+            <div class="switch-list">
+
+              <div class="switch">
+                <div class="switch__copy">
+                  <strong>Budget alerts</strong>
+                  <span>Get notified when you reach 80% of your monthly budget.</span>
+                </div>
+                <input type="checkbox" id="budget_alerts" name="budget_alerts" value="1" checked>
+              </div>
+
+              <div class="switch">
+                <div class="switch__copy">
+                  <strong>Weekly summary</strong>
+                  <span>Receive a weekly email with your spending breakdown.</span>
+                </div>
+                <input type="checkbox" id="weekly_summary" name="weekly_summary" value="1" checked>
+              </div>
+
+              <div class="switch">
+                <div class="switch__copy">
+                  <strong>Product updates</strong>
+                  <span>Hear about new features and improvements.</span>
+                </div>
+                <input type="checkbox" id="product_updates" name="product_updates" value="1">
+              </div>
+
+            </div>
+
+            <p id="preferences-message" role="status"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save preferences
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- SECURITY -->
+        <section class="settings-card" id="security">
+
+          <div class="settings-card__head">
+            <div>
+              <h2>Security</h2>
+              <p>Change your password to keep your account safe.</p>
+            </div>
+
+            <div class="hero-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+          </div>
+
+          <form class="settings-form" id="password-form">
+
+            <label for="current_password">
+              Current password
+              <input type="password" id="current_password" name="current_password" placeholder="Enter current password" required>
+            </label>
+
+            <div class="form-row">
+
+              <label for="new_password">
+                New password
+                <input type="password" id="new_password" name="new_password" placeholder="Minimum 8 characters" minlength="8" required>
+              </label>
+
+              <label for="new_password_confirmation">
+                Confirm new password
+                <input type="password" id="new_password_confirmation" name="new_password_confirmation" placeholder="Repeat new password" minlength="8" required>
+              </label>
+
+            </div>
+
+            <label class="checkbox-row" for="show-passwords">
+              <input type="checkbox" id="show-passwords">
+              Show passwords
+            </label>
+
+            <p id="password-error" class="form-error" role="alert"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">
+                <i class="fa-solid fa-key"></i>
+                Update password
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- DANGER ZONE -->
+        <section class="settings-card danger-card" id="danger-zone">
+
+          <div class="settings-card__head">
+            <div>
+              <h2>Danger zone</h2>
+              <p>Permanently delete your account and all saved expenses. This cannot be undone.</p>
+            </div>
+
+            <div class="hero-icon">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+          </div>
+
+          <form class="settings-form" id="delete-form">
+
+            <div class="form-row">
+
+              <label for="delete_password">
+                Confirm your password
+                <input type="password" id="delete_password" name="password" placeholder="Enter your password" required>
+              </label>
+
+              <label for="delete_confirm">
+                Type DELETE to confirm
+                <input type="text" id="delete_confirm" placeholder="DELETE" required>
+              </label>
+
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="delete-btn" class="danger-btn" disabled>
+                <i class="fa-solid fa-trash-can"></i>
+                Delete my account
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+
+const API_BASE = "http://localhost:5004/api/auth";
+const TOKEN_KEY = "authToken";
+const USER_KEY = "loggedInUser";
+const THEME_KEY = "expense-tracker-theme";
+
+const token = localStorage.getItem(TOKEN_KEY);
+
+const profileForm = document.getElementById("profile-form");
+const preferencesForm = document.getElementById("preferences-form");
+const passwordForm = document.getElementById("password-form");
+const deleteForm = document.getElementById("delete-form");
+
+const profileMessage = document.getElementById("profile-message");
+const preferencesMessage = document.getElementById("preferences-message");
+const passwordMessage = document.getElementById("password-error");
+
+const root = document.documentElement;
+
+if (!token) {
+    window.location.href = "login.html";
+}
+
+function getAuthHeaders(extraHeaders = {}) {
+    return {
+        ...extraHeaders,
+        Authorization: `Bearer ${token}`
+    };
+}
+
+async function apiRequest(url, options = {}) {
+    const isFormData = options.body instanceof FormData;
+
+    const response = await fetch(url, {
+        ...options,
+        headers: getAuthHeaders({
+            ...(isFormData ? {} : { "Content-Type": "application/json" }),
+            ...options.headers
+        })
+    });
+
+    const text = await response.text();
+    let data = {};
+
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        throw new Error("The server returned an invalid response.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.message || "Something went wrong.");
+    }
+
+    return data;
+}
+
+function showMessage(element, message, success = false) {
+    element.textContent = message;
+    element.style.color = success ? "green" : "crimson";
+}
+
+function saveUser(user) {
+    if (!user) return;
+
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+}
+
+function getInitials(name = "") {
+    return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part[0]?.toUpperCase() || "")
+        .join("");
+}
+
+// LOAD REGISTERED USER DETAILS
+async function loadUserDetails() {
+    try {
+        const data = await apiRequest(`${API_BASE}/me`);
+        const user = data.user;
+
+        if (!user) {
+            throw new Error("User details were not returned.");
+        }
+
+        saveUser(user);
+
+        document.getElementById("full_name").value = user.name || "";
+        document.getElementById("email").value = user.email || "";
+
+        document.getElementById("currency").value = user.currency || "INR";
+        document.getElementById("monthly_budget").value =
+            user.monthlyBudget ?? 15000;
+
+        updateCurrencySymbol();
+
+        const avatarPreview = document.getElementById("avatar-preview");
+
+        if (user.avatar) {
+            avatarPreview.textContent = "";
+            avatarPreview.style.backgroundImage =
+                `url("http://localhost:5004${user.avatar}")`;
+            avatarPreview.style.backgroundSize = "cover";
+            avatarPreview.style.backgroundPosition = "center";
+        } else {
+            avatarPreview.textContent = getInitials(user.name);
+        }
+
+        loadPreferences(user.preferences || {});
+
+    } catch (error) {
+        showMessage(profileMessage, error.message);
+
+        const savedUser = JSON.parse(
+            localStorage.getItem(USER_KEY) || "null"
+        );
+
+        if (savedUser) {
+            document.getElementById("full_name").value = savedUser.name || "";
+            document.getElementById("email").value = savedUser.email || "";
+        }
+    }
+}
+
+// LOAD PREFERENCES
+function loadPreferences(preferences) {
+    document.getElementById("language").value =
+        preferences.language || "en";
+
+    document.getElementById("date_format").value =
+        preferences.dateFormat || "dd-mm-yyyy";
+
+    document.getElementById("theme").value =
+        preferences.theme || "system";
+
+    document.getElementById("budget_alerts").checked =
+        preferences.budgetAlerts ?? true;
+
+    document.getElementById("weekly_summary").checked =
+        preferences.weeklySummary ?? true;
+
+    document.getElementById("product_updates").checked =
+        preferences.productUpdates ?? false;
+
+    applyTheme(preferences.theme || "system");
+}
+
+// THEME
+function applyTheme(value) {
+    if (value === "system") {
+        root.dataset.theme =
+            matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+
+        localStorage.removeItem(THEME_KEY);
+    } else {
+        root.dataset.theme = value;
+        localStorage.setItem(THEME_KEY, value);
+    }
+}
+
+const themeSelect = document.getElementById("theme");
+
+themeSelect.addEventListener("change", () => {
+    applyTheme(themeSelect.value);
+});
+
+// CURRENCY
+const currencySelect = document.getElementById("currency");
+
+function updateCurrencySymbol() {
+    const selectedOption = currencySelect.selectedOptions[0];
+
+    document.getElementById("budget-symbol").textContent =
+        selectedOption.dataset.symbol || "₹";
+}
+
+currencySelect.addEventListener("change", updateCurrencySymbol);
+
+// AVATAR PREVIEW
+const avatarInput = document.getElementById("avatar");
+const avatarPreview = document.getElementById("avatar-preview");
+
+avatarInput.addEventListener("change", () => {
+    const file = avatarInput.files[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+        alert("Please select a JPG or PNG image.");
+        avatarInput.value = "";
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Image must be smaller than 2 MB.");
+        avatarInput.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        avatarPreview.textContent = "";
+        avatarPreview.style.background =
+            `center / cover no-repeat url("${reader.result}")`;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// UPDATE PROFILE
+profileForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = profileForm.querySelector("button[type='submit']");
+    const formData = new FormData(profileForm);
+
+    button.disabled = true;
+    showMessage(profileMessage, "Saving profile...");
+
+    try {
+        const data = await apiRequest(`${API_BASE}/profile`, {
+            method: "PATCH",
+            body: formData
+        });
+
+        if (data.user) {
+            saveUser(data.user);
+        }
+
+        showMessage(
+            profileMessage,
+            data.message || "Profile updated successfully.",
+            true
+        );
+
+    } catch (error) {
+        showMessage(profileMessage, error.message);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+// SAVE PREFERENCES
+preferencesForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = preferencesForm.querySelector("button[type='submit']");
+    button.disabled = true;
+
+    const preferences = {
+        language: document.getElementById("language").value,
+        date_format: document.getElementById("date_format").value,
+        theme: themeSelect.value,
+        budget_alerts: document.getElementById("budget_alerts").checked,
+        weekly_summary: document.getElementById("weekly_summary").checked,
+        product_updates: document.getElementById("product_updates").checked
+    };
+
+    showMessage(preferencesMessage, "Saving preferences...");
+
+    try {
+        const data = await apiRequest(`${API_BASE}/preferences`, {
+            method: "PATCH",
+            body: JSON.stringify(preferences)
+        });
+
+        if (data.user) {
+            saveUser(data.user);
+        }
+
+        applyTheme(preferences.theme);
+
+        showMessage(
+            preferencesMessage,
+            data.message || "Preferences saved successfully.",
+            true
+        );
+
+    } catch (error) {
+        showMessage(preferencesMessage, error.message);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+// SHOW / HIDE PASSWORDS
+const showPasswords = document.getElementById("show-passwords");
+
+showPasswords.addEventListener("change", () => {
+    passwordForm.querySelectorAll("input[type='password'], input[type='text']")
+        .forEach(input => {
+            if (input.id === "current_password" ||
+                input.id === "new_password" ||
+                input.id === "new_password_confirmation") {
+                input.type = showPasswords.checked ? "text" : "password";
+            }
+        });
+});
+
+// CHANGE PASSWORD
+passwordForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const currentPassword =
+        document.getElementById("current_password").value;
+
+    const newPassword =
+        document.getElementById("new_password").value;
+
+    const confirmation =
+        document.getElementById("new_password_confirmation").value;
+
+    const button = passwordForm.querySelector("button[type='submit']");
+
+    if (newPassword !== confirmation) {
+        showMessage(passwordMessage, "New passwords do not match.");
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        showMessage(passwordMessage, "Password must contain at least 8 characters.");
+        return;
+    }
+
+    button.disabled = true;
+    showMessage(passwordMessage, "Updating password...");
+
+    try {
+        const data = await apiRequest(`${API_BASE}/change-password`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                current_password: currentPassword,
+                new_password: newPassword
+            })
+        });
+
+        passwordForm.reset();
+
+        showMessage(
+            passwordMessage,
+            data.message || "Password changed successfully.",
+            true
+        );
+
+    } catch (error) {
+        showMessage(passwordMessage, error.message);
+    } finally {
+        button.disabled = false;
+    }
+});
+
+// DELETE ACCOUNT BUTTON
+const deleteConfirm = document.getElementById("delete_confirm");
+const deleteButton = document.getElementById("delete-btn");
+
+deleteConfirm.addEventListener("input", () => {
+    deleteButton.disabled =
+        deleteConfirm.value.trim() !== "DELETE";
+});
+
+// DELETE ACCOUNT
+deleteForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (deleteConfirm.value.trim() !== "DELETE") {
+        alert("Please type DELETE correctly.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Are you absolutely sure? Your account and expenses will be permanently deleted."
+    );
+
+    if (!confirmed) return;
+
+    deleteButton.disabled = true;
+
+    try {
+        const password = document.getElementById("delete_password").value;
+
+        const data = await apiRequest(`${API_BASE}/account`, {
+            method: "DELETE",
+            body: JSON.stringify({ password })
+        });
+
+        alert(data.message || "Account deleted successfully.");
+
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+
+        window.location.href = "register.html";
+
+    } catch (error) {
+        alert(error.message);
+        deleteButton.disabled = false;
+    }
+});
+
+// LOGOUT
+const logoutButton = document.querySelector(".banner-logout");
+
+logoutButton.addEventListener("click", async event => {
+    event.preventDefault();
+
+    try {
+        await apiRequest(`${API_BASE}/logout`, {
+            method: "POST"
+        });
+    } catch (error) {
+        console.error("Logout request failed:", error.message);
+    } finally {
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+        window.location.href = "login.html";
+    }
+});
+
+// SETTINGS NAVIGATION
+const links = document.querySelectorAll(".settings-nav a");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            links.forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === `#${entry.target.id}`
+                );
+            });
+        }
+    });
+}, {
+    rootMargin: "-30% 0px -60% 0px"
+});
+
+document.querySelectorAll(".settings-card").forEach(section => {
+    observer.observe(section);
+});
+
+// START
+loadUserDetails();
+
+  </script>
+</body>
+</html>

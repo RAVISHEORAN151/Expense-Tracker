@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your free Expense Tracker account.">
+  <title>Register | Expense Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <aside class="auth-aside">
+      <a class="auth-brand" href="dashboard.html">
+        <span class="brand__icon" aria-hidden="true">
+          <i class="fa-solid fa-piggy-bank"></i>
+        </span>
+        <span>Expense Tracker</span>
+      </a>
+
+      <div class="auth-copy">
+        <h2>Start building better money habits.</h2>
+        <p>Create your free account and get a simple, clear view of where your money goes every month.</p>
+
+        <ul class="auth-features">
+          <li>
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            Add expenses in seconds
+          </li>
+          <li>
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            Organise spending by category
+          </li>
+          <li>
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            Your data stays private
+          </li>
+        </ul>
+      </div>
+
+      <p style="position: relative; z-index: 1; margin: 0; color: rgba(255,255,255,.6); font-size: .78rem;">
+        TRACK • SAVE • PROSPER
+      </p>
+    </aside>
+
+    <section class="auth-card">
+      <div class="auth-card__head">
+        <h1>Create account</h1>
+        <p>Join Expense Tracker and take control of your spending.</p>
+      </div>
+
+      <form class="auth-form" id="register-form" method="post">
+        <label for="full_name">
+          Full name
+          <input
+            type="text"
+            id="full_name"
+            name="full_name"
+            placeholder="your name"
+            autocomplete="name"
+            required
+          >
+        </label>
+
+        <label for="email">
+          Email address
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+        </label>
+
+        <div class="form-row">
+          <label for="password">
+            Password
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Minimum 8 characters"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+          </label>
+
+          <label for="password_confirmation">
+            Confirm password
+            <input
+              type="password"
+              id="password_confirmation"
+              name="password_confirmation"
+              placeholder="Repeat password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+          </label>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="terms" name="terms" value="1" required>
+          <label for="terms" style="display: inline; font-weight: 500;">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <button type="submit" class="primary-btn">
+          <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+          Create account
+        </button>
+      </form>
+
+      <p id="message" class="form-note"></p>
+
+      <p class="auth-footer" style="margin-top: 22px;">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </p>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
