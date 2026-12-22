@@ -1,5 +1,8 @@
 
-const AUTH_URL = "http://localhost:5004/api/auth";
+const BASE_URL = "https://expense-tracker-backend.onrender.com/api";
+
+const AUTH_URL = `${BASE_URL}/auth`;
+const API_URL = `${BASE_URL}/expenses`;
 
 const registerForm = document.getElementById("register-form");
 const loginForm = document.getElementById("login-form");
