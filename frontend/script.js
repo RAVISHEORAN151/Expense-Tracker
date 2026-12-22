@@ -20,10 +20,10 @@ const moneyFormatter = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 2
 });
 
-const BASE_URL = "https://expense-tracker-backend.onrender.com/api";
+const BASE_URL = "https://expense-tracker-teyb.onrender.com/api";
 
-const AUTH_URL = `${BASE_URL}/auth`;
 const API_URL = `${BASE_URL}/expenses`;
+const AUTH_URL = `${BASE_URL}/auth`;
 
 function getAuthHeaders(extraHeaders = {}) {
   const token = localStorage.getItem("authToken");
